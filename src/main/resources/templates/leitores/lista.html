@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: cabeca('Leitores')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: menu('leitores')}"></nav>
+
+<h1>Leitores cadastrados</h1>
+
+<p th:if="${mensagem}"
+   th:text="${mensagem}"
+   class="mensagem">
+</p>
+
+<a th:href="@{/leitores/novo}">+ Novo leitor</a>
+
+<h2>Pesquisar leitores</h2>
+
+<form th:action="@{/leitores}" method="get">
+
+    <label for="nome">Nome:</label>
+    <input type="text"
+           id="nome"
+           name="nome"
+           th:value="${nome}"
+           placeholder="Pesquisar pelo nome...">
+
+    <label for="tipo">Tipo:</label>
+    <select id="tipo" name="tipo">
+        <option value="">Todos</option>
+
+        <option th:each="tipoLeitor : ${tiposLeitor}"
+                th:value="${tipoLeitor}"
+                th:text="${tipoLeitor.rotulo}"
+                th:selected="${tipoSelecionado == tipoLeitor}">
+        </option>
+    </select>
+
+    <button type="submit">Pesquisar</button>
+
+    <a th:href="@{/leitores}">Limpar</a>
+
+</form>
+
+<table>
+    <caption>Leitores cadastrados no BiblioTec</caption>
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Matrícula</th>
+        <th>E-mail</th>
+        <th>Tipo</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="leitor : ${leitores}">
+        <td th:text="${leitor.id}">1</td>
+        <td th:text="${leitor.nome}">Nome</td>
+        <td th:text="${leitor.matricula}">123</td>
+        <td th:text="${leitor.email != null ? leitor.email : '-'}">email</td>
+        <td th:text="${leitor.tipo.rotulo}">Aluno</td>
+
+        <td>
+            <a th:href="@{/leitores/{id}/editar(id=${leitor.id})}">
+                Editar
+            </a>
+
+            <form th:action="@{/leitores/{id}/excluir(id=${leitor.id})}"
+                  method="post"
+                  style="display:inline"
+                  onsubmit="return confirm('Tem certeza que deseja excluir este leitor?');">
+
+                <button type="submit">Excluir</button>
+            </form>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(leitores)}">
+        <td colspan="6">Nenhum leitor encontrado.</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

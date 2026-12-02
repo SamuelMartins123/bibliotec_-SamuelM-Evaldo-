@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Cadastro de Livro - BiblioTec</title>
-    <link rel="stylesheet" th:href="@{/css/categorias.css}">
-</head>
+
+<head th:replace="~{fragments/layout :: cabeca('Livros')}"></head>
+
 <body>
+
+<nav th:replace="~{fragments/layout :: menu('livros')}"></nav>
 
 <div class="container">
 
@@ -20,7 +21,6 @@
         <!-- ID escondido: identifica se é cadastro ou edição -->
         <input type="hidden" th:field="*{id}">
 
-
         <!-- Título -->
         <label for="titulo">Título:</label>
         <input type="text"
@@ -32,7 +32,6 @@
            th:errors="*{titulo}">
         </p>
 
-
         <!-- Autor -->
         <label for="autor">Autor:</label>
         <input type="text"
@@ -43,7 +42,6 @@
         <p th:if="${#fields.hasErrors('autor')}"
            th:errors="*{autor}">
         </p>
-
 
         <!-- ISBN -->
         <label for="isbn">ISBN (13 números):</label>
@@ -57,7 +55,6 @@
            th:errors="*{isbn}">
         </p>
 
-
         <!-- Ano de publicação -->
         <label for="anoPublicacao">Ano de publicação:</label>
         <input type="number"
@@ -68,7 +65,6 @@
         <p th:if="${#fields.hasErrors('anoPublicacao')}"
            th:errors="*{anoPublicacao}">
         </p>
-
 
         <!-- Quantidade total -->
         <label for="quantidadeTotal">Quantidade total:</label>
@@ -81,7 +77,6 @@
         <p th:if="${#fields.hasErrors('quantidadeTotal')}"
            th:errors="*{quantidadeTotal}">
         </p>
-
 
         <!-- Categoria -->
         <label for="categoria">Categoria:</label>
@@ -103,9 +98,9 @@
            th:errors="*{categoria.id}">
         </p>
 
-
         <!-- Botões -->
-        <button type="submit" class="botao"
+        <button type="submit"
+                class="botao"
                 th:text="${livro.id == null ? 'Salvar livro' : 'Atualizar livro'}">
             Salvar livro
         </button>

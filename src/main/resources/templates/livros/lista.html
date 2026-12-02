@@ -1,26 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: cabeca('Livros')}"></head>
 
-<head>
-    <meta charset="UTF-8">
-    <title>Livros cadastrados - BiblioTec</title>
-
-    <link rel="stylesheet" th:href="@{/css/categorias.css}">
-</head>
-
-<body>
-
+<nav th:replace="~{fragments/layout :: menu('livros')}"></nav>
 <div class="container">
 
     <h1>Livros cadastrados</h1>
 
-    <!-- Botões principais -->
+    <!-- Botão para cadastrar novo livro -->
     <a th:href="@{/livros/novo}" class="botao">
         Novo livro
-    </a>
-
-    <a th:href="@{/categorias}" class="botao">
-        Categorias
     </a>
 
     <!-- Mensagem de sucesso -->

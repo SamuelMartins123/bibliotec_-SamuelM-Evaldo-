@@ -1,3 +1,4 @@
+
 body {
     font-family: Arial, sans-serif;
     margin: 30px;
@@ -33,4 +34,34 @@ th, td {
 th {
     background-color: #263849;
     color: white;
+}
+
+/* Menu de navegação */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .4rem;
+    padding: .6rem 1rem;
+    background: #263849;
+}
+
+.menu a {
+    display: inline-block;
+    margin-bottom: 0;
+    padding: .5rem 1rem;
+    color: white;
+    background: transparent;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 5px;
+}
+
+.menu a:hover {
+    border-color: white;
+}
+
+.menu a.ativo {
+    background: #2878b5;
+    border-color: white;
 }
