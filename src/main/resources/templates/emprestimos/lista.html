@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: cabeca('Empréstimos')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: menu('emprestimos')}"></nav>
+
+<main class="container">
+
+    <h1>Empréstimos</h1>
+
+    <p class="mensagem"
+       th:if="${mensagem}"
+       th:text="${mensagem}">
+    </p>
+
+    <a th:href="@{/emprestimos/novo}" class="botao">
+        Novo Empréstimo
+    </a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Livro</th>
+            <th>Leitor</th>
+            <th>Data do Empréstimo</th>
+            <th>Devolução Prevista</th>
+            <th>Data da Devolução</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="emprestimo : ${emprestimos}">
+            <td th:text="${emprestimo.livro.titulo}"></td>
+
+            <td th:text="${emprestimo.leitor.nome}"></td>
+
+            <td th:text="${#temporals.format(emprestimo.dataEmprestimo, 'dd/MM/yyyy')}"></td>
+
+            <td th:text="${#temporals.format(emprestimo.dataPrevistaDevolucao, 'dd/MM/yyyy')}"></td>
+
+            <td>
+                <span th:if="${emprestimo.dataDevolucao != null}"
+                      th:text="${#temporals.format(emprestimo.dataDevolucao, 'dd/MM/yyyy')}">
+                </span>
+
+                <span th:if="${emprestimo.dataDevolucao == null}">
+                    Ainda não devolvido
+                </span>
+            </td>
+
+            <td th:text="${emprestimo.status.rotulo}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(emprestimos)}">
+            <td colspan="6">Nenhum empréstimo cadastrado.</td>
+        </tr>
+        </tbody>
+    </table>
+
+</main>
+
+</body>
+</html>
