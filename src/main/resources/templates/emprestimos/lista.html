@@ -15,6 +15,11 @@
        th:text="${mensagem}">
     </p>
 
+    <p class="erro"
+       th:if="${erro}"
+       th:text="${erro}">
+    </p>
+
     <a th:href="@{/emprestimos/novo}" class="botao">
         Novo Empréstimo
     </a>
@@ -28,11 +33,13 @@
             <th>Devolução Prevista</th>
             <th>Data da Devolução</th>
             <th>Status</th>
+            <th>Ação</th>
         </tr>
         </thead>
 
         <tbody>
         <tr th:each="emprestimo : ${emprestimos}">
+
             <td th:text="${emprestimo.livro.titulo}"></td>
 
             <td th:text="${emprestimo.leitor.nome}"></td>
@@ -52,10 +59,28 @@
             </td>
 
             <td th:text="${emprestimo.status.rotulo}"></td>
+
+            <td>
+                <form th:if="${emprestimo.status.name() == 'ATIVO'}"
+                      th:action="@{/emprestimos/{id}/devolver(id=${emprestimo.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            onclick="return confirm('Confirma a devolução deste livro?')">
+                        Devolver
+                    </button>
+
+                </form>
+
+                <span th:if="${emprestimo.status.name() == 'DEVOLVIDO'}">
+                    Concluído
+                </span>
+            </td>
+
         </tr>
 
         <tr th:if="${#lists.isEmpty(emprestimos)}">
-            <td colspan="6">Nenhum empréstimo cadastrado.</td>
+            <td colspan="7">Nenhum empréstimo cadastrado.</td>
         </tr>
         </tbody>
     </table>

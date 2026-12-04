@@ -99,4 +99,36 @@ public class EmprestimoService {
 
         return emprestimoRepository.save(emprestimo);
     }
+
+    // RN04: realizar a devolução do livro
+    @Transactional
+    public Emprestimo devolver(Long emprestimoId) {
+
+        Emprestimo emprestimo = emprestimoRepository.findById(emprestimoId)
+                .orElseThrow(() -> new RegraNegocioException(
+                        "Empréstimo não encontrado."
+                ));
+
+        // Impedir devolução duplicada
+        if (emprestimo.getStatus() == StatusEmprestimo.DEVOLVIDO) {
+            throw new RegraNegocioException(
+                    "Este empréstimo já foi devolvido."
+            );
+        }
+
+        // Registrar a devolução
+        emprestimo.setStatus(StatusEmprestimo.DEVOLVIDO);
+        emprestimo.setDataDevolucao(LocalDate.now());
+
+        // RN04: devolver uma unidade ao estoque
+        Livro livro = emprestimo.getLivro();
+
+        livro.setQuantidadeDisponivel(
+                livro.getQuantidadeDisponivel() + 1
+        );
+
+        livroRepository.save(livro);
+
+        return emprestimoRepository.save(emprestimo);
+    }
 }

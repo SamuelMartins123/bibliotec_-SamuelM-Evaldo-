@@ -2,7 +2,6 @@
 package br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.controller.web;
 
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.exception.RegraNegocioException;
-import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Emprestimo;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.EmprestimoService;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.LeitorService;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.LivroService;
@@ -68,6 +67,30 @@ public class EmprestimoController {
                 "mensagem",
                 "Empréstimo realizado com sucesso!"
         );
+
+        return "redirect:/emprestimos";
+    }
+
+    // Registrar a devolução de um empréstimo
+    @PostMapping("/{id}/devolver")
+    public String devolver(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            emprestimoService.devolver(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensagem",
+                    "Livro devolvido com sucesso!"
+            );
+
+        } catch (RegraNegocioException e) {
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    e.getMessage()
+            );
+        }
 
         return "redirect:/emprestimos";
     }
