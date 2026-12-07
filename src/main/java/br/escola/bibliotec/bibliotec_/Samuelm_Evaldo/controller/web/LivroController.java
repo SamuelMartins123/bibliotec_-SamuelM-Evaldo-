@@ -1,6 +1,7 @@
 
 package br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.controller.web;
 
+import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.exception.RegraNegocioException;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Livro;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.LivroService;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.CategoriaService;
@@ -26,7 +27,6 @@ public class LivroController {
         this.categoriaService = categoriaService;
     }
 
-    // Listar livros
     // Listar e pesquisar livros
     @GetMapping
     public String listar(
@@ -34,18 +34,9 @@ public class LivroController {
             Model model) {
 
         if (busca == null || busca.isBlank()) {
-
-            model.addAttribute(
-                    "livros",
-                    livroService.listarTodos()
-            );
-
+            model.addAttribute("livros", livroService.listarTodos());
         } else {
-
-            model.addAttribute(
-                    "livros",
-                    livroService.buscarPorTitulo(busca.trim())
-            );
+            model.addAttribute("livros", livroService.buscarPorTitulo(busca.trim()));
         }
 
         model.addAttribute("busca", busca);
@@ -58,7 +49,6 @@ public class LivroController {
     public String novo(Model model) {
 
         model.addAttribute("livro", new Livro());
-
         formulario(model);
 
         return "livros/form";
@@ -71,7 +61,6 @@ public class LivroController {
         Livro livro = livroService.buscarPorId(id);
 
         model.addAttribute("livro", livro);
-
         formulario(model);
 
         return "livros/form";
@@ -110,25 +99,31 @@ public class LivroController {
 
         // Se houver erros, retorna ao formulário
         if (resultado.hasErrors()) {
-
             formulario(model);
-
             return "livros/form";
         }
 
         // Salva ou atualiza o livro
-        livroService.salvar(livro);
+        try {
+            livroService.salvar(livro);
+        } catch (RegraNegocioException ex) {
+            resultado.rejectValue(
+                    "quantidadeTotal",
+                    "quantidade.insuficiente",
+                    ex.getMessage()
+            );
+
+            formulario(model);
+            return "livros/form";
+        }
 
         // Mensagem dependendo da operação
         if (livro.getId() == null) {
-
             redirectAttributes.addFlashAttribute(
                     "mensagem",
                     "Livro cadastrado com sucesso!"
             );
-
         } else {
-
             redirectAttributes.addFlashAttribute(
                     "mensagem",
                     "Livro atualizado com sucesso!"
@@ -138,12 +133,33 @@ public class LivroController {
         return "redirect:/livros";
     }
 
+    // Excluir livro
+    @PostMapping("/{id}/excluir")
+    public String excluir(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            livroService.excluir(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensagem",
+                    "Livro excluído com sucesso!"
+            );
+
+        } catch (RegraNegocioException ex) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    ex.getMessage()
+            );
+        }
+
+        return "redirect:/livros";
+    }
+
     // Carregar categorias no formulário
     private void formulario(Model model) {
-
-        model.addAttribute(
-                "categorias",
-                categoriaService.listarTodas()
-        );
+        model.addAttribute("categorias", categoriaService.listarTodas());
     }
 }

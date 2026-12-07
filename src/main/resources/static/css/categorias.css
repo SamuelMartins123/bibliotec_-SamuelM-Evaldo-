@@ -65,3 +65,17 @@ th {
     background: #2878b5;
     border-color: white;
 }
+
+tbody tr.linha-atrasada,
+tbody tr.linha-atrasada:nth-child(even) {
+    background: #f8d7d3;
+}
+
+tbody tr.linha-atrasada:hover {
+    background: #f1b9b2;
+}
+
+tbody tr.linha-atrasada td {
+    color: #7a1f17;
+    font-weight: bold;
+}

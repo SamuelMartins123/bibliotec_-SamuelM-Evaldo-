@@ -27,10 +27,45 @@ public class EmprestimoController {
         this.leitorService = leitorService;
     }
 
+    // Listar todos os empréstimos
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("emprestimos",
                 emprestimoService.listarTodos());
+
+        model.addAttribute("titulo", "Empréstimos");
+
+        return "emprestimos/lista";
+    }
+
+    // Listar somente os empréstimos atrasados
+    @GetMapping("/atrasados")
+    public String listarAtrasados(Model model) {
+        model.addAttribute("emprestimos",
+                emprestimoService.listarAtrasados());
+
+        model.addAttribute("titulo", "Empréstimos atrasados");
+
+        return "emprestimos/lista";
+    }
+    // Listar somente os empréstimos ativos
+    @GetMapping("/ativos")
+    public String listarAtivos(Model model) {
+        model.addAttribute("emprestimos",
+                emprestimoService.listarAtivos());
+
+        model.addAttribute("titulo", "Empréstimos ativos");
+
+        return "emprestimos/lista";
+    }
+
+    // Listar somente os empréstimos devolvidos
+    @GetMapping("/devolvidos")
+    public String listarDevolvidos(Model model) {
+        model.addAttribute("emprestimos",
+                emprestimoService.listarDevolvidos());
+
+        model.addAttribute("titulo", "Empréstimos devolvidos");
 
         return "emprestimos/lista";
     }

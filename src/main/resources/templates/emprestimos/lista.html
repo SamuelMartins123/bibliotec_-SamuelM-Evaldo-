@@ -1,14 +1,16 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/layout :: cabeca('Empréstimos')}"></head>
+
 <body>
 
 <nav th:replace="~{fragments/layout :: menu('emprestimos')}"></nav>
 
 <main class="container">
 
-    <h1>Empréstimos</h1>
+    <h1 th:text="${titulo}">Empréstimos</h1>
 
     <p class="mensagem"
        th:if="${mensagem}"
@@ -19,11 +21,26 @@
        th:if="${erro}"
        th:text="${erro}">
     </p>
+    <!-- Filtros de empréstimos -->
+    <a th:href="@{/emprestimos}" class="botao">
+        Todos
+    </a>
+
+    <a th:href="@{/emprestimos/ativos}" class="botao">
+        Ativos
+    </a>
+
+    <a th:href="@{/emprestimos/atrasados}" class="botao">
+        Atrasados
+    </a>
+
+    <a th:href="@{/emprestimos/devolvidos}" class="botao">
+        Devolvidos
+    </a>
 
     <a th:href="@{/emprestimos/novo}" class="botao">
         Novo Empréstimo
     </a>
-
     <table>
         <thead>
         <tr>
@@ -38,7 +55,9 @@
         </thead>
 
         <tbody>
-        <tr th:each="emprestimo : ${emprestimos}">
+
+        <tr th:each="emprestimo : ${emprestimos}"
+            th:classappend="${emprestimo.atrasado} ? 'linha-atrasada'">
 
             <td th:text="${emprestimo.livro.titulo}"></td>
 
@@ -58,7 +77,7 @@
                 </span>
             </td>
 
-            <td th:text="${emprestimo.status.rotulo}"></td>
+            <td th:text="${emprestimo.atrasado ? 'Atrasado' : emprestimo.status.rotulo}"></td>
 
             <td>
                 <form th:if="${emprestimo.status.name() == 'ATIVO'}"
@@ -80,8 +99,9 @@
         </tr>
 
         <tr th:if="${#lists.isEmpty(emprestimos)}">
-            <td colspan="7">Nenhum empréstimo cadastrado.</td>
+            <td colspan="7">Nenhum empréstimo encontrado.</td>
         </tr>
+
         </tbody>
     </table>
 

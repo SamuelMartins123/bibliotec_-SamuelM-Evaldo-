@@ -15,6 +15,11 @@
    class="mensagem">
 </p>
 
+<p th:if="${erro}"
+   th:text="${erro}"
+   class="erro">
+</p>
+
 <a th:href="@{/leitores/novo}">+ Novo leitor</a>
 
 <h2>Pesquisar leitores</h2>

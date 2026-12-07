@@ -1,6 +1,6 @@
 
 package br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.controller.web;
-
+import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.exception.RegraNegocioException;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Leitor;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.TipoLeitor;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.LeitorService;
@@ -98,10 +98,17 @@ public class LeitorController {
             @PathVariable Long id,
             RedirectAttributes redirectAttributes) {
 
-        leitorService.excluir(id);
+        try {
+            leitorService.excluir(id);
 
-        redirectAttributes.addFlashAttribute(
-                "mensagem", "Leitor excluído com sucesso!");
+            redirectAttributes.addFlashAttribute(
+                    "mensagem", "Leitor excluído com sucesso!");
+
+        } catch (RegraNegocioException ex) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro", ex.getMessage());
+        }
 
         return "redirect:/leitores";
     }

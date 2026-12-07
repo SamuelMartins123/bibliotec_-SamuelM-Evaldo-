@@ -131,4 +131,26 @@ public class EmprestimoService {
 
         return emprestimoRepository.save(emprestimo);
     }
+
+    // Listar empréstimos atrasados
+    public List<Emprestimo> listarAtrasados() {
+        return emprestimoRepository.buscarAtrasados(
+                StatusEmprestimo.ATIVO,
+                LocalDate.now()
+        );
+    }
+
+    // Listar empréstimos ativos
+    public List<Emprestimo> listarAtivos() {
+        return emprestimoRepository.findByStatusOrderByDataEmprestimoDescIdDesc(
+                StatusEmprestimo.ATIVO
+        );
+    }
+
+    // Listar empréstimos devolvidos
+    public List<Emprestimo> listarDevolvidos() {
+        return emprestimoRepository.findByStatusOrderByDataEmprestimoDescIdDesc(
+                StatusEmprestimo.DEVOLVIDO
+        );
+    }
 }

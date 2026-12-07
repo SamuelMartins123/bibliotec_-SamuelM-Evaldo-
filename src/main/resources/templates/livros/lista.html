@@ -4,6 +4,7 @@
 <head th:replace="~{fragments/layout :: cabeca('Livros')}"></head>
 
 <nav th:replace="~{fragments/layout :: menu('livros')}"></nav>
+
 <div class="container">
 
     <h1>Livros cadastrados</h1>
@@ -14,7 +15,15 @@
     </a>
 
     <!-- Mensagem de sucesso -->
-    <p th:if="${mensagem}" th:text="${mensagem}"></p>
+    <p th:if="${mensagem}"
+       th:text="${mensagem}">
+    </p>
+
+    <!-- Mensagem de erro -->
+    <p th:if="${erro}"
+       th:text="${erro}"
+       style="color: red; font-weight: bold;">
+    </p>
 
     <!-- Pesquisa de livros -->
     <form th:action="@{/livros}" method="get">
@@ -65,12 +74,27 @@
 
             <td th:text="${livro.quantidadeDisponivel + ' de ' + livro.quantidadeTotal}"></td>
 
-            <!-- Botão de edição -->
+            <!-- Ações -->
             <td>
+
+                <!-- Botão de edição -->
                 <a th:href="@{/livros/{id}/editar(id=${livro.id})}"
                    class="botao">
                     Editar
                 </a>
+
+                <!-- Botão de exclusão -->
+                <form th:action="@{/livros/{id}/excluir(id=${livro.id})}"
+                      method="post"
+                      style="display: inline;"
+                      onsubmit="return confirm('Tem certeza que deseja excluir este livro?');">
+
+                    <button type="submit" class="botao">
+                        Excluir
+                    </button>
+
+                </form>
+
             </td>
 
         </tr>
