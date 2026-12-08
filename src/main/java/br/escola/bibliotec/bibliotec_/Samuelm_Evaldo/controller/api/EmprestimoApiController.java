@@ -1,13 +1,11 @@
+
 package br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.controller.api;
 
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.dto.EmprestimoRequest;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.dto.EmprestimoResponse;
-import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.dto.ErroResponse;
-import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.exception.RegraNegocioException;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Emprestimo;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.EmprestimoService;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -25,46 +23,44 @@ public class EmprestimoApiController {
         this.emprestimoService = emprestimoService;
     }
 
+    // GET - Listar todos os empréstimos
+    @GetMapping
+    public List<EmprestimoResponse> listarTodos() {
+        return emprestimoService.listarTodos()
+                .stream()
+                .map(EmprestimoResponse::de)
+                .toList();
+    }
+
     // POST - Registrar empréstimo
     @PostMapping
-    public ResponseEntity<?> emprestar(@RequestBody EmprestimoRequest request) {
-        try {
-            Emprestimo emprestimo = emprestimoService.emprestar(
-                    request.livroId(),
-                    request.leitorId()
-            );
+    public ResponseEntity<EmprestimoResponse> emprestar(
+            @RequestBody EmprestimoRequest request) {
 
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
-                    .path("/{id}")
-                    .buildAndExpand(emprestimo.getId())
-                    .toUri();
+        Emprestimo emprestimo = emprestimoService.emprestar(
+                request.livroId(),
+                request.leitorId()
+        );
 
-            return ResponseEntity
-                    .created(location)
-                    .body(EmprestimoResponse.de(emprestimo));
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(emprestimo.getId())
+                .toUri();
 
-        } catch (RegraNegocioException e) {
-            return erro(HttpStatus.UNPROCESSABLE_ENTITY, e.getMessage());
-        }
+        return ResponseEntity
+                .created(location)
+                .body(EmprestimoResponse.de(emprestimo));
     }
 
     // PATCH - Registrar devolução
     @PatchMapping("/{id}/devolucao")
-    public ResponseEntity<?> devolver(@PathVariable Long id) {
+    public ResponseEntity<EmprestimoResponse> devolver(
+            @PathVariable Long id) {
 
-        if (!emprestimoService.existe(id)) {
-            return ResponseEntity.notFound().build();
-        }
+        Emprestimo emprestimo = emprestimoService.devolver(id);
 
-        try {
-            Emprestimo emprestimo = emprestimoService.devolver(id);
-
-            return ResponseEntity.ok(EmprestimoResponse.de(emprestimo));
-
-        } catch (RegraNegocioException e) {
-            return erro(HttpStatus.UNPROCESSABLE_ENTITY, e.getMessage());
-        }
+        return ResponseEntity.ok(EmprestimoResponse.de(emprestimo));
     }
 
     // GET - Listar empréstimos atrasados
@@ -74,14 +70,5 @@ public class EmprestimoApiController {
                 .stream()
                 .map(EmprestimoResponse::de)
                 .toList();
-    }
-
-    private ResponseEntity<ErroResponse> erro(
-            HttpStatus status,
-            String mensagem
-    ) {
-        return ResponseEntity
-                .status(status)
-                .body(ErroResponse.de(status, mensagem));
     }
 }

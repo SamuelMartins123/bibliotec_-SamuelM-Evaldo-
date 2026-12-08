@@ -2,6 +2,7 @@
 package br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service;
 
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.exception.RegraNegocioException;
+import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.exception.RecursoNaoEncontradoException;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Emprestimo;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Leitor;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Livro;
@@ -37,9 +38,11 @@ public class EmprestimoService {
     public List<Emprestimo> listarTodos() {
         return emprestimoRepository.findAllByOrderByDataEmprestimoDescIdDesc();
     }
+
     public boolean existe(Long id) {
         return emprestimoRepository.existsById(id);
     }
+
     @Transactional
     public Emprestimo emprestar(Long livroId, Long leitorId) {
 
@@ -50,13 +53,13 @@ public class EmprestimoService {
         }
 
         Livro livro = livroRepository.findById(livroId)
-                .orElseThrow(() -> new RegraNegocioException(
-                        "Livro não encontrado."
+                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                        "Livro não encontrado: " + livroId
                 ));
 
         Leitor leitor = leitorRepository.findById(leitorId)
-                .orElseThrow(() -> new RegraNegocioException(
-                        "Leitor não encontrado."
+                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                        "Leitor não encontrado: " + leitorId
                 ));
 
         // RN01: verificar disponibilidade do livro
@@ -68,11 +71,10 @@ public class EmprestimoService {
         }
 
         // RN02: limitar a 3 empréstimos ativos por leitor
-        long ativos = emprestimoRepository
-                .countByLeitorIdAndStatus(
-                        leitorId,
-                        StatusEmprestimo.ATIVO
-                );
+        long ativos = emprestimoRepository.countByLeitorIdAndStatus(
+                leitorId,
+                StatusEmprestimo.ATIVO
+        );
 
         if (ativos >= LIMITE_ATIVOS) {
             throw new RegraNegocioException(
@@ -107,8 +109,8 @@ public class EmprestimoService {
     public Emprestimo devolver(Long emprestimoId) {
 
         Emprestimo emprestimo = emprestimoRepository.findById(emprestimoId)
-                .orElseThrow(() -> new RegraNegocioException(
-                        "Empréstimo não encontrado."
+                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                        "Empréstimo não encontrado: " + emprestimoId
                 ));
 
         // Impedir devolução duplicada
