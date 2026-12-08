@@ -192,6 +192,72 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Registrar empréstimo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"livroId\": 1,\r\n    \"leitorId\": 2\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/emprestimos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "emprestimos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Registrar devolução",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/emprestimos/5/devolucao",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "emprestimos",
+            "5",
+            "devolucao"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar empréstimos atrasados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/emprestimos/atrasados",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "emprestimos",
+            "atrasados"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }

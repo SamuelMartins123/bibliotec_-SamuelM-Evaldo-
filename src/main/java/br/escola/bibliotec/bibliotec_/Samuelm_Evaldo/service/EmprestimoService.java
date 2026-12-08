@@ -37,7 +37,9 @@ public class EmprestimoService {
     public List<Emprestimo> listarTodos() {
         return emprestimoRepository.findAllByOrderByDataEmprestimoDescIdDesc();
     }
-
+    public boolean existe(Long id) {
+        return emprestimoRepository.existsById(id);
+    }
     @Transactional
     public Emprestimo emprestar(Long livroId, Long leitorId) {
 
