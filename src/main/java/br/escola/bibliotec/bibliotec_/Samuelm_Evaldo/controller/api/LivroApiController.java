@@ -10,6 +10,8 @@ import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Livro;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.CategoriaService;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.LivroService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -32,7 +34,6 @@ public class LivroApiController {
         this.categoriaService = categoriaService;
     }
 
-    // GET - Listar todos os livros
     @GetMapping
     public List<LivroResponse> listarTodos() {
         return livroService.listarTodos()
@@ -41,17 +42,15 @@ public class LivroApiController {
                 .toList();
     }
 
-    // GET - Buscar livro por ID
     @GetMapping("/{id}")
     public ResponseEntity<LivroResponse> buscarPorId(@PathVariable Long id) {
         Livro livro = buscarOuFalhar(id);
         return ResponseEntity.ok(LivroResponse.de(livro));
     }
 
-    // POST - Cadastrar livro
     @PostMapping
     public ResponseEntity<LivroResponse> cadastrar(
-            @RequestBody LivroRequest request) {
+            @Valid @RequestBody LivroRequest request) {
 
         Livro livro = montarLivro(request);
         Livro salvo = livroService.salvar(livro);
@@ -67,11 +66,10 @@ public class LivroApiController {
                 .body(LivroResponse.de(salvo));
     }
 
-    // PUT - Atualizar livro
     @PutMapping("/{id}")
     public ResponseEntity<LivroResponse> atualizar(
             @PathVariable Long id,
-            @RequestBody LivroRequest request) {
+            @Valid @RequestBody LivroRequest request) {
 
         Livro livro = buscarOuFalhar(id);
         preencherLivro(livro, request);
@@ -81,7 +79,6 @@ public class LivroApiController {
         return ResponseEntity.ok(LivroResponse.de(atualizado));
     }
 
-    // DELETE - Excluir livro
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
 
@@ -91,7 +88,6 @@ public class LivroApiController {
         return ResponseEntity.noContent().build();
     }
 
-    // Buscar livro ou lançar erro 404
     private Livro buscarOuFalhar(Long id) {
         try {
             return livroService.buscarPorId(id);
@@ -102,14 +98,12 @@ public class LivroApiController {
         }
     }
 
-    // Montar um novo livro
     private Livro montarLivro(LivroRequest request) {
         Livro livro = new Livro();
         preencherLivro(livro, request);
         return livro;
     }
 
-    // Preencher os dados do livro
     private void preencherLivro(Livro livro, LivroRequest request) {
 
         Categoria categoria = categoriaService

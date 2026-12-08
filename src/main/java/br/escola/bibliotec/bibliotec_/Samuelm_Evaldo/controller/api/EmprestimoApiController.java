@@ -6,6 +6,8 @@ import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.dto.EmprestimoResponse;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.model.Emprestimo;
 import br.escola.bibliotec.bibliotec_.Samuelm_Evaldo.service.EmprestimoService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -35,7 +37,7 @@ public class EmprestimoApiController {
     // POST - Registrar empréstimo
     @PostMapping
     public ResponseEntity<EmprestimoResponse> emprestar(
-            @RequestBody EmprestimoRequest request) {
+            @Valid @RequestBody EmprestimoRequest request) {
 
         Emprestimo emprestimo = emprestimoService.emprestar(
                 request.livroId(),
