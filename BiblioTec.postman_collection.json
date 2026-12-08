@@ -88,7 +88,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{base_url}}/api/livros",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "livros"
+          ]
         }
       },
       "response": []
@@ -99,7 +106,89 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{base_url}}/api/livros/999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "livros",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar livro",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"titulo\": \"O Hobbit\",\r\n    \"autor\": \"J. R. R. Tolkien\",\r\n    \"isbn\": \"9780000000001\",\r\n    \"anoPublicacao\": 1937,\r\n    \"quantidadeTotal\": 4,\r\n    \"categoriaId\": 999\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/livros",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "livros"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar livro",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"titulo\": \"O Hobbit - Edição Especial\",\r\n    \"autor\": \"J. R. R. Tolkien\",\r\n    \"isbn\": \"9780000000001\",\r\n    \"anoPublicacao\": 1937,\r\n    \"quantidadeTotal\": 6,\r\n    \"categoriaId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/livros/999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "livros",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Excluir livro",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/livros/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "livros",
+            "1"
+          ]
         }
       },
       "response": []
