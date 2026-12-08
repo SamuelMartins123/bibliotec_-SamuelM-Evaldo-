@@ -9,7 +9,194 @@
   },
   "item": [
     {
-      "name": "Get data",
+      "name": "Livros",
+      "item": [
+        {
+          "name": "Listar livros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/livros",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar livro por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/livros/999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar livro",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"titulo\": \"O Hobbit\",\r\n    \"autor\": \"J. R. R. Tolkien\",\r\n    \"isbn\": \"9780000000001\",\r\n    \"anoPublicacao\": 1937,\r\n    \"quantidadeTotal\": 4,\r\n    \"categoriaId\": 999\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/livros",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar livro",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"titulo\": \"O Hobbit - Edição Especial\",\r\n    \"autor\": \"J. R. R. Tolkien\",\r\n    \"isbn\": \"9780000000001\",\r\n    \"anoPublicacao\": 1937,\r\n    \"quantidadeTotal\": 6,\r\n    \"categoriaId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/livros/999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir livro",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/livros/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "livros",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Empréstimos",
+      "item": [
+        {
+          "name": "Registrar empréstimo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"livroId\": 1,\r\n    \"leitorId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emprestimos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "emprestimos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar devolução",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/emprestimos/5/devolucao",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "emprestimos",
+                "5",
+                "devolucao"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar empréstimos atrasados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/emprestimos/atrasados",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "emprestimos",
+                "atrasados"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Listar empréstimos",
       "event": [
         {
           "listen": "test",
@@ -37,225 +224,6 @@
           ]
         },
         "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
-      },
-      "response": []
-    },
-    {
-      "name": "Post data",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "postman-echo.com/post",
-          "host": [
-            "postman-echo",
-            "com"
-          ],
-          "path": [
-            "post"
-          ]
-        },
-        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-      },
-      "response": []
-    },
-    {
-      "name": "Listar livros",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/livros",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "api",
-            "livros"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Buscar livro por ID",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/livros/999",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "api",
-            "livros",
-            "999"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Cadastrar livro",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"titulo\": \"O Hobbit\",\r\n    \"autor\": \"J. R. R. Tolkien\",\r\n    \"isbn\": \"9780000000001\",\r\n    \"anoPublicacao\": 1937,\r\n    \"quantidadeTotal\": 4,\r\n    \"categoriaId\": 999\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{base_url}}/api/livros",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "api",
-            "livros"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Atualizar livro",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"titulo\": \"O Hobbit - Edição Especial\",\r\n    \"autor\": \"J. R. R. Tolkien\",\r\n    \"isbn\": \"9780000000001\",\r\n    \"anoPublicacao\": 1937,\r\n    \"quantidadeTotal\": 6,\r\n    \"categoriaId\": 1\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{base_url}}/api/livros/999",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "api",
-            "livros",
-            "999"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Excluir livro",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/livros/1",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "api",
-            "livros",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Registrar empréstimo",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"livroId\": 1,\r\n    \"leitorId\": 2\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{base_url}}/api/emprestimos",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "api",
-            "emprestimos"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Registrar devolução",
-      "request": {
-        "method": "PATCH",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/emprestimos/5/devolucao",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "api",
-            "emprestimos",
-            "5",
-            "devolucao"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Listar empréstimos atrasados",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/emprestimos/atrasados",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "api",
-            "emprestimos",
-            "atrasados"
-          ]
-        }
       },
       "response": []
     }
